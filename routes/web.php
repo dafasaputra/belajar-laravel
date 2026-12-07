@@ -9,6 +9,8 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusPeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
+use App\Http\Controllers\KeamananController;
+use App\Http\Controllers\PerpusKeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -216,6 +218,34 @@ Route::prefix('tugas_pertemuan17')->group(function () {
     Route::get('/', [PerpusLaporanController::class, 'index']);
     Route::get('/pdf', [PerpusLaporanController::class, 'exportPdf']);
     Route::get('/excel', [PerpusLaporanController::class, 'exportExcel']);
+});
+
+// =========================================================================
+// Pertemuan 19: Latihan Laboratorium Uji Keamanan Web (Anti-XSS & Anti-SQLi)
+// =========================================================================
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
+});
+
+// Alias URL Latihan Pertemuan 19
+Route::prefix('latihan_pertemuan19')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
+});
+
+// =========================================================================
+// Pertemuan 19: Tugas Audit Keamanan & Pengujian Mitigasi E-Perpustakaan
+// =========================================================================
+Route::prefix('perpus/keamanan')->group(function () {
+    Route::get('/', [PerpusKeamananController::class, 'index']);
+    Route::post('/ulasan', [PerpusKeamananController::class, 'simpanUlasan']);
+});
+
+// Alias URL Tugas Pertemuan 19
+Route::prefix('tugas_pertemuan19')->group(function () {
+    Route::get('/', [PerpusKeamananController::class, 'index']);
+    Route::post('/ulasan', [PerpusKeamananController::class, 'simpanUlasan']);
 });
 
 

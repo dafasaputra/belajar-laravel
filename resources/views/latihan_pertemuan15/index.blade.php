@@ -79,17 +79,29 @@
                 }
 
                 json.data.forEach(mhs => {
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>${mhs.nim}</td>
-                            <td>${mhs.nama}</td>
-                            <td>${mhs.jurusan}</td>
-                            <td>${mhs.ipk}</td>
-                            <td>
-                                <button class="btn-hapus" onclick="hapusViaApi(${mhs.id})">Hapus (DELETE)</button>
-                            </td>
-                        </tr>
-                    `;
+                    const tr = document.createElement('tr');
+
+                    const tdNim = document.createElement('td');
+                    tdNim.textContent = mhs.nim;
+
+                    const tdNama = document.createElement('td');
+                    tdNama.textContent = mhs.nama;
+
+                    const tdJurusan = document.createElement('td');
+                    tdJurusan.textContent = mhs.jurusan;
+
+                    const tdIpk = document.createElement('td');
+                    tdIpk.textContent = mhs.ipk;
+
+                    const tdAksi = document.createElement('td');
+                    const btnHapus = document.createElement('button');
+                    btnHapus.className = 'btn-hapus';
+                    btnHapus.textContent = 'Hapus (DELETE)';
+                    btnHapus.addEventListener('click', () => hapusViaApi(mhs.id));
+                    tdAksi.appendChild(btnHapus);
+
+                    tr.append(tdNim, tdNama, tdJurusan, tdIpk, tdAksi);
+                    tbody.appendChild(tr);
                 });
             } catch (err) {
                 console.error(err);

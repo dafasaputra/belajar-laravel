@@ -79,17 +79,31 @@
                 }
 
                 json.data.forEach(buku => {
-                    tbody.innerHTML += `
-                        <tr>
-                            <td><b>${buku.kode_buku}</b></td>
-                            <td>${buku.judul_buku}</td>
-                            <td>${buku.penulis}</td>
-                            <td>${buku.stok} Eks</td>
-                            <td>
-                                <button class="btn-hapus" onclick="hapusBukuViaApi(${buku.id})">Hapus (DELETE)</button>
-                            </td>
-                        </tr>
-                    `;
+                    const tr = document.createElement('tr');
+
+                    const tdKode = document.createElement('td');
+                    const boldKode = document.createElement('b');
+                    boldKode.textContent = buku.kode_buku;
+                    tdKode.appendChild(boldKode);
+
+                    const tdJudul = document.createElement('td');
+                    tdJudul.textContent = buku.judul_buku;
+
+                    const tdPenulis = document.createElement('td');
+                    tdPenulis.textContent = buku.penulis;
+
+                    const tdStok = document.createElement('td');
+                    tdStok.textContent = `${buku.stok} Eks`;
+
+                    const tdAksi = document.createElement('td');
+                    const btnHapus = document.createElement('button');
+                    btnHapus.className = 'btn-hapus';
+                    btnHapus.textContent = 'Hapus (DELETE)';
+                    btnHapus.addEventListener('click', () => hapusBukuViaApi(buku.id));
+                    tdAksi.appendChild(btnHapus);
+
+                    tr.append(tdKode, tdJudul, tdPenulis, tdStok, tdAksi);
+                    tbody.appendChild(tr);
                 });
             } catch (err) {
                 console.error(err);
