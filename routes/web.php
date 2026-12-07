@@ -11,6 +11,8 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
 use App\Http\Controllers\KeamananController;
 use App\Http\Controllers\PerpusKeamananController;
+use App\Http\Controllers\LabKeamananLemahController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 
 Route::get('/', function () {
     return view('welcome');
@@ -247,5 +249,16 @@ Route::prefix('tugas_pertemuan19')->group(function () {
     Route::get('/', [PerpusKeamananController::class, 'index']);
     Route::post('/ulasan', [PerpusKeamananController::class, 'simpanUlasan']);
 });
+
+// =========================================================================
+// Pertemuan 19: Simulasi Mode Rentan / Tanpa Keamanan (Lab Pembelajaran)
+// =========================================================================
+Route::prefix('lab-keamanan-lemah')
+    ->withoutMiddleware([ValidateCsrfToken::class])
+    ->group(function () {
+        Route::get('/', [LabKeamananLemahController::class, 'index']);
+        Route::post('/komentar', [LabKeamananLemahController::class, 'simpanKomentar']);
+        Route::post('/reset', [LabKeamananLemahController::class, 'resetKomentar']);
+    });
 
 
